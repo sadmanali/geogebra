@@ -137,13 +137,7 @@ import com.watabou.noosa.Visual;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.tweeners.Tweener;
-import com.watabou.utils.Callback;
-import com.watabou.utils.DeviceCompat;
-import com.watabou.utils.GameMath;
-import com.watabou.utils.Point;
-import com.watabou.utils.PointF;
-import com.watabou.utils.Random;
-import com.watabou.utils.RectF;
+import com.watabou.utils.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -221,6 +215,7 @@ public class GameScene extends PixelScene {
 		SPDSettings.lastClass(Dungeon.hero.heroClass.ordinal());
 		
 		super.create();
+		ScreenshotUtil.isInGame = true;
 		Camera.main.zoom( GameMath.gate(minZoom, defaultZoom + SPDSettings.zoom(), maxZoom));
 		Camera.main.edgeScroll.set(1);
 
@@ -650,12 +645,16 @@ public class GameScene extends PixelScene {
 		}
 
 		Emitter.freezeEmitters = false;
-		
+
+		// Set the in-game flag to false
+		ScreenshotUtil.isInGame = false;
+
 		scene = null;
 		Badges.saveGlobal();
 		Journal.saveGlobal();
 		
 		super.destroy();
+
 	}
 	
 	public static void endActorThread(){
