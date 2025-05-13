@@ -27,6 +27,7 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.InputProcessor;
 import com.watabou.noosa.Game;
 import com.watabou.utils.PointF;
+import com.watabou.utils.ScreenshotUtil;
 
 public class InputHandler extends InputAdapter {
 
@@ -163,11 +164,16 @@ public class InputHandler extends InputAdapter {
 	// *****************
 	// *** Key Input ***
 	// *****************
-	
+
+
 	@Override
-	public synchronized boolean keyDown( int keyCode ) {
-		if (KeyBindings.isKeyBound( keyCode )) {
-			KeyEvent.addKeyEvent( new KeyEvent( keyCode, true ) );
+	public synchronized boolean keyDown(int keyCode) {
+		if (keyCode == Input.Keys.P && ScreenshotUtil.isInGame) {
+			ScreenshotUtil.captureScreenshot();
+			return true;
+		}
+		if (KeyBindings.isKeyBound(keyCode)) {
+			KeyEvent.addKeyEvent(new KeyEvent(keyCode, true));
 			return true;
 		} else {
 			return false;
