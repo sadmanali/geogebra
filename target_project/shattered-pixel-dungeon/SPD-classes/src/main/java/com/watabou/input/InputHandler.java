@@ -168,17 +168,23 @@ public class InputHandler extends InputAdapter {
 
 	@Override
 	public synchronized boolean keyDown(int keyCode) {
+		// If the 'P' key is pressed and we are in-game, take a screenshot
 		if (keyCode == Input.Keys.P && ScreenshotUtil.isInGame) {
-			ScreenshotUtil.captureScreenshot();
-			return true;
+			ScreenshotUtil.captureScreenshot();  // Call the screenshot utility
+			return true;                         // Indicate that the event was handled
 		}
+
+		// Check if the pressed key is bound to a custom action
 		if (KeyBindings.isKeyBound(keyCode)) {
+			// Queue a key event (e.g., for in-game actions like movement or attack)
 			KeyEvent.addKeyEvent(new KeyEvent(keyCode, true));
-			return true;
+			return true;  // Indicate that the event was handled
 		} else {
+			// No bound action for this key, event not handled here
 			return false;
 		}
 	}
+
 	
 	@Override
 	public synchronized boolean keyUp( int keyCode ) {
