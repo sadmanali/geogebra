@@ -34,7 +34,10 @@ import com.watabou.utils.Point;
 import java.util.Locale;
 
 public class SPDSettings extends GameSettings {
-	
+
+	public static final boolean DEBUG_MODE = true;
+
+
 	//Version info
 	
 	public static final String KEY_VERSION      = "version";
