@@ -26,5 +26,29 @@ public class DebugOverlay extends Group {
         add(overlayText);
     }
 
+    @Override
+    public void update() {
+        super.update();
+        frames++;
+
+        long now = System.currentTimeMillis();
+        if (now - lastUpdate >= 1000) {
+            fps = frames;
+            frames = 0;
+            lastUpdate = now;
+
+            long totalMem = Runtime.getRuntime().totalMemory();
+            long freeMem = Runtime.getRuntime().freeMemory();
+            long usedMemMB = (totalMem - freeMem) / (1024 * 1024);
+
+            int mobCount = Dungeon.level != null ? Dungeon.level.mobs.size() : 0;
+
+            overlayText.text(String.format("FPS: %.0f\nMemory: %dMB\nMobs: %d", fps, usedMemMB, mobCount));
+        }
+    }
+
+
+
+
 
 }
