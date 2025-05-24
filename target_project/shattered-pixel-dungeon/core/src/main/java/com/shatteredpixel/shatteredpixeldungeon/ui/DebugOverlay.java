@@ -19,7 +19,7 @@ public class DebugOverlay extends Group {
         overlayText = new BitmapText(PixelScene.pixelFont);
         overlayText.text("FPS: 0");
         overlayText.text("DEBUG ACTIVE");
-        overlayText.hardlight(1f, 0f, 0f);
+        overlayText.hardlight(1f, 1f, 1f);
         overlayText.scale.set(2f);
         overlayText.x = 5;
         overlayText.y = 5;
