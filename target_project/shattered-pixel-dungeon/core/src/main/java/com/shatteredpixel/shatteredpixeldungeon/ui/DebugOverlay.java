@@ -17,12 +17,13 @@ public class DebugOverlay extends Group {
 
     public DebugOverlay() {
         overlayText = new BitmapText(PixelScene.pixelFont);
-        overlayText.text("FPS: 0"); // Set initial value// Small font
+        overlayText.text("FPS: 0");
         overlayText.text("DEBUG ACTIVE");
-        overlayText.hardlight(1f, 0f, 0f); // White text
+        overlayText.hardlight(1f, 0f, 0f);
         overlayText.scale.set(2f);
-        overlayText.x = 30;
-        overlayText.y = 30;
+        overlayText.x = 5;
+        overlayText.y = 5;
+        overlayText.camera = PixelScene.uiCamera;
         add(overlayText);
     }
 
