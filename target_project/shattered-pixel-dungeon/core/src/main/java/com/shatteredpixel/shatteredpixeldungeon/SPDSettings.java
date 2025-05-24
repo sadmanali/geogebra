@@ -35,6 +35,7 @@ import java.util.Locale;
 
 public class SPDSettings extends GameSettings {
 
+
 	public static final boolean DEBUG_MODE = true;
 
 
