@@ -636,6 +636,11 @@ public class GameScene extends PixelScene {
 			}
 		}
 
+		if (SPDSettings.DEBUG_MODE) {
+			add(new DebugOverlay());
+		}
+
+
 
 
 
