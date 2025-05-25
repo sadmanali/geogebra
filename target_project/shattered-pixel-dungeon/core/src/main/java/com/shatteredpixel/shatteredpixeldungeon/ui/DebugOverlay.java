@@ -50,8 +50,8 @@ public class DebugOverlay extends Group {
         }
     }
 
-
-
-
+    public String getOverlayText() {
+        return overlayText.text();
+    }
 
 }
