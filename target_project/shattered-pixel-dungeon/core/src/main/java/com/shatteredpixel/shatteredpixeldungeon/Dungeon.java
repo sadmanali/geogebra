@@ -211,6 +211,8 @@ public class Dungeon {
 	public static String customSeedText = "";
 	public static long seed;
 	public static long lastPlayed;
+	public static long levelLoadStartTime = 0;
+	public static long levelLoadDuration = 0;
 
 	//we initialize the seed separately so that things like interlevelscene can access it early
 	public static void initSeed(){
@@ -387,9 +389,12 @@ public class Dungeon {
 		}
 
 		Statistics.qualifiedForBossRemainsBadge = false;
-		
+
+		levelLoadStartTime = System.currentTimeMillis();
+
 		level.create();
-		
+		levelLoadDuration = System.currentTimeMillis() - levelLoadStartTime;
+
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
 		

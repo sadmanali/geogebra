@@ -44,7 +44,9 @@ public class DebugOverlay extends Group {
 
             int mobCount = Dungeon.level != null ? Dungeon.level.mobs.size() : 0;
 
-            overlayText.text(String.format("FPS: %.0f\nMemory: %dMB\nMobs: %d", fps, usedMemMB, mobCount));
+            overlayText.text(String.format("FPS: %.0f\nMemory: %dMB\nMobs: %d\nLevel Load: %dms", fps, usedMemMB, mobCount, Dungeon.levelLoadDuration));
+
+            //overlayText.text(String.format("FPS: %.0f\nMemory: %dMB\nMobs: %d", fps, usedMemMB, mobCount));
         }
     }
 
